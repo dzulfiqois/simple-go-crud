@@ -1,0 +1,31 @@
+services:
+  fe:
+    build: ./frontend
+    container_name: simple-crud-frontend
+    ports:
+      - '3000:3000'
+    stdin_open: true
+    tty: true
+    depends_on:
+      - postgres
+  be:
+    build: ./backend
+    container_name: simple-crud-backend
+    ports:
+      - '8080:8080'
+    depends_on:
+      - postgres
+  postgres:
+    image: postgres:16-alpine
+    container_name: simple-crud-postgres
+    environment:
+      POSTGRES_DB: simple_crud
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
